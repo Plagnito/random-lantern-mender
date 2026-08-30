@@ -1,0 +1,1059 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le Réparateur de Lanternes — papier, soie et flamme</title>
+<meta name="description" content="Des lanternes cabossées reviennent du festival. Redresse le papier, retends la soie et rallume la flamme sans la brûler.">
+<meta property="og:title" content="Le Réparateur de Lanternes">
+<meta property="og:description" content="Redresse le papier, retends la soie et rallume la flamme sans la brûler. Cinq lanternes à sauver.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://random.plagnito.com/a/lantern-mender/">
+<meta name="theme-color" content="#92400e">
+<link rel="canonical" href="https://random.plagnito.com/a/lantern-mender/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E">
+<meta name="robots" content="noindex">
+<style>
+  :root{--bois:#92400e;--bois2:#b45309;--papier:#fdf6e3;--papier2:#fef3c7;--encre:#3b2312;--muted:#8a6a42;--or:#d4a017;--or2:#f59e0b;--line:#e7c9a0;--nuit:#1c1917;--nuit2:#292524}
+  *{box-sizing:border-box} html,body{height:100%}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -8%,#fde68a 0%,#fed7aa 18%,#fdba74 30%,#1c1917 74%);color:var(--encre);font-family: ui-sans-system,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;overflow-x:hidden}
+  header{max-width:980px;margin:14px auto 8px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(180deg,#fffbebee,#fef3c7ee);border:1px solid #f0c9a0;border-radius:16px;box-shadow:0 8px 24px #7c3a0a18;backdrop-filter: blur(6px)}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand .emoji{font-size:26px;filter:drop-shadow(0 2px 6px #b4530955)}
+  .brand h1{margin:0;font-size:16px;white-space:nowrap;letter-spacing:-.01em;color:#7c2d12}
+  .brand p{margin:0;color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media(max-width:700px){.brand p{display:none}.brand h1{font-size:14px}}
+  .meta{flex:1;min-width:210px;max-width:400px}
+  .meta .title{font-size:11px;color:var(--bois);font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+  .meta .sub{font-size:11px;color:var(--muted);margin-top:1px;min-height:13px}
+  .prog{height:9px;background:#fff7ed;border:1px solid #f0c9a0;border-radius:999px;overflow:hidden;margin-top:7px;position:relative}
+  .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b45309,#d97706 50%,#f59e0b);transition:width .4s cubic-bezier(.22,.8,.3,1)}
+  .prog span{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;color:#7c2d12;font-weight:800}
+  .actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .btn{appearance:none;border:1px solid #e7c9a0;background:linear-gradient(180deg,#fffbeb,#fef3c7);color:var(--encre);padding:7px 11px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;transition:.15s;user-select:none}
+  .btn:hover{transform:translateY(-1px);border-color:#d9a46a;box-shadow:0 6px 14px #7c3a0a15}
+  .btn.primary{background:linear-gradient(180deg,#b45309,#92400e);color:#fffbeb;border-color:#7c2d12;box-shadow:0 6px 16px #b4530935}
+  .btn.ghost{background:transparent}
+  .btn.small{padding:5px 9px;font-size:11px}
+  .btn:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}
+  #wrap{max-width:980px;margin:0 auto;padding:0 12px 16px}
+  #board{background:linear-gradient(180deg,#fffbeb 0%,#fef3c7 100%);border:1px solid #e7c9a0;border-radius:16px;overflow:hidden;box-shadow:0 16px 36px #7c3a0a18;position:relative}
+  #canvasWrap{position:relative;aspect-ratio:900/600;max-height:min(66vh,640px);background:radial-gradient(900px 500px at 50% 78%,#fff7ed 0%,#fef3c7 42%,#fde68a 62%,#1c1917 100%)}
+  canvas{width:100%;height:100%;display:block;touch-action:none;cursor:default}
+  canvas.grab{cursor:grab} canvas.grabbing{cursor:grabbing} canvas.cross{cursor:ew-resize}
+  @media(max-width:640px){#canvasWrap{aspect-ratio:4/3.4}}
+  #overlay{position:absolute;inset:0;display:grid;place-items:center;padding:14px;pointer-events:none}
+  .card{pointer-events:auto;background:linear-gradient(180deg,#fffbebf2,#fef3c7f2);border:1px solid #e7c9a0;border-radius:16px;padding:16px 14px;max-width:560px;width:100%;box-shadow:0 18px 44px #7c3a0a22;backdrop-filter: blur(8px);text-align:center;animation:pop .36s cubic-bezier(.22,.8,.3,1)}
+  @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)} to{opacity:1;transform:none}}
+  .card h2{margin:2px 0 6px;font-size:19px;color:#7c2d12}
+  .card p{margin:0;color:#7c3a0a;line-height:1.5;font-size:13px}
+  .card .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  .hint{font-size:11px;color:var(--muted);margin-top:8px}
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:999px;background:#fef3c7;border:1px solid #f0c9a0;color:#92400e;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  #hud{position:absolute;left:8px;right:8px;top:8px;display:flex;justify-content:space-between;gap:6px;pointer-events:none;font-size:11px;flex-wrap:wrap}
+  #hud .chip{pointer-events:auto;background:#fffbebdd;border:1px solid #f0c9a0;border-radius:999px;padding:5px 9px;display:flex;align-items:center;gap:7px;box-shadow:0 4px 12px #0001;backdrop-filter: blur(4px)}
+  #hud .chip b{color:var(--bois)}
+  #steps{position:absolute;left:50%;top:44px;transform:translateX(-50%);display:flex;gap:6px;pointer-events:none;z-index:2}
+  #steps .st{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:999px;background:#fffbebdd;border:1px solid #f0c9a0;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);box-shadow:0 4px 12px #0001;backdrop-filter:blur(4px);transition:.2s}
+  #steps .st.on{color:#fff;background:linear-gradient(180deg,#b45309,#92400e);border-color:#7c2d12;box-shadow:0 4px 12px #92400e33}
+  #steps .st.done{color:#92400e;background:#fef3c7}
+  #steps .st i{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid #f0c9a0;font-size:11px;line-height:1}
+  #steps .st.on i{background:#fff;color:#92400e} #steps .st.done i{background:#92400e;color:#fff;border-color:#92400e}
+  #collection{position:fixed;inset:0;background:#1c1917aa;backdrop-filter: blur(7px);display:none;place-items:center;padding:14px;z-index:20}
+  #collection.open{display:grid}
+  .sheet{background:linear-gradient(180deg,#fffbeb,#fef3c7);border:1px solid #e7c9a0;border-radius:16px;max-width:760px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 22px 54px #7c3a0a25;animation:pop .26s ease}
+  .sheet header{margin:0;padding:12px 14px;border:none;border-bottom:1px solid #f0c9a0;background:transparent;box-shadow:none;border-radius:0}
+  .sheet header h3{margin:0;font-size:15px;color:#7c2d12}
+  .grid{display:grid;grid-template-columns: repeat(auto-fill,minmax(210px,1fr));gap:10px;padding:12px}
+  .tile{background:#fffbeb;border:1px solid #f0c9a0;border-radius:12px;padding:10px;text-align:left;transition:.2s;position:relative}
+  .tile.done{border-color:#d97706;box-shadow:0 6px 16px #b4530918;background:linear-gradient(180deg,#fffbeb,#fde68a55)}
+  .tile .thumb{height:92px;border-radius:10px;background:radial-gradient(300px 140px at 50% 18%,#fffbeb,#fde68a);border:1px solid #f0c9a0;display:grid;place-items:center;overflow:hidden;position:relative}
+  .tile h4{margin:7px 0 2px;font-size:13px;color:#7c2d12}
+  .tile p{margin:0;color:var(--muted);font-size:11px;line-height:1.35}
+  .tile .tag{font-size:10px;color:var(--bois);font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  footer{max-width:980px;margin:8px auto 14px;padding:0 12px;color:var(--muted);font-size:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
+  footer kbd{border:1px solid #e7c9a0;background:#fffbeb;border-bottom-width:2px;padding:1px 5px;border-radius:6px;font-size:10px;color:#7c3a0a}
+  .toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%) translateY(12px);background:#fffbeb;border:1px solid #e7c9a0;color:#7c2d12;padding:7px 11px;border-radius:999px;font-size:11px;opacity:0;pointer-events:none;transition:.28s;z-index:50;box-shadow:0 10px 22px #7c3a0a18;text-align:center;max-width:90vw}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important;transition:none !important} }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="emoji" aria-hidden="true">🏮</div>
+    <div>
+      <h1>Le Réparateur de Lanternes</h1>
+      <p>Atelier — papier, soie et flamme</p>
+    </div>
+  </div>
+  <div class="meta">
+    <div class="title" id="titleEl">Atelier — 0/5 lanternes</div>
+    <div class="sub" id="subEl">Redresse le papier cabossé</div>
+    <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progBar"></i><span id="progText">0%</span></div>
+  </div>
+  <div class="actions">
+    <button class="btn small" id="btnCollection" aria-label="Collection (H)">Collection <span id="collCount" style="opacity:.7">(0/5)</span></button>
+    <button class="btn small ghost" id="btnHelp" aria-label="Aide">?</button>
+    <button class="btn small ghost" id="btnMute" aria-label="Son">🔊</button>
+    <button class="btn small ghost" id="btnReset" aria-label="Recommencer">↺</button>
+  </div>
+</header>
+
+<div id="wrap">
+  <div id="board">
+    <div id="canvasWrap">
+      <canvas id="c" width="900" height="600" aria-label="Établi du réparateur — redresse le papier, retends la soie, rallume la flamme"></canvas>
+      <div id="hud" aria-hidden="true">
+        <div class="chip">Score <b id="scoreEl">0</b> <span id="scoreUnit" style="opacity:.6">pts</span></div>
+        <div class="chip" id="hintChip">🖐️ Glisse les bosses vers l'extérieur</div>
+        <div class="chip"><span id="lanternEl">Lanterne 1/5</span> · <span id="stepEl">Papier</span></div>
+      </div>
+      <div id="steps" aria-hidden="true">
+        <div class="st on" id="st0"><i>1</i> Papier</div>
+        <div class="st" id="st1"><i>2</i> Soie</div>
+        <div class="st" id="st2"><i>3</i> Flamme</div>
+      </div>
+      <div id="overlay" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div>
+    <kbd>Souris / doigt</kbd> glisser &nbsp; <kbd>←→</kbd> soie &nbsp; <kbd>Espace</kbd> maintenir flamme &nbsp; <kbd>H</kbd> collection &nbsp; <kbd>R</kbd> lanterne &nbsp; <kbd>1-5</kbd> choisir
+  </div>
+  <div style="opacity:.7">Sauvegarde auto · <span id="saveInfo">mémoire locale</span> · <span id="capInfo"></span></div>
+</footer>
+
+<div id="collection" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Collection">
+    <header>
+      <div>
+        <h3>Collection — cinq lanternes rendues</h3>
+        <div style="color:var(--muted);font-size:11px">Chaque lanterne garde sa lumière. Le papier se souvient du geste.</div>
+      </div>
+      <button class="btn small" id="btnCloseColl">Fermer</button>
+    </header>
+    <div class="grid" id="collGrid"></div>
+    <div style="padding:0 12px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button class="btn small ghost" id="btnExport">Copier sauvegarde</button>
+      <button class="btn small ghost" id="btnClear">Effacer progression</button>
+      <span id="lbInfo" style="font-size:11px;color:var(--muted)"></span>
+      <span style="margin-left:auto;font-size:11px;color:var(--muted)"><kbd>Échap</kbd> fermer</span>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+const $=s=>document.getElementById(s);
+const c=$('c'), g=c.getContext('2d');
+const overlay=$('overlay'), toastEl=$('toast');
+const progBar=$('progBar'), progText=$('progText'), titleEl=$('titleEl'), subEl=$('subEl');
+const scoreEl=$('scoreEl'), lanternEl=$('lanternEl'), stepEl=$('stepEl'), hintChip=$('hintChip');
+const saveInfo=$('saveInfo'), capInfo=$('capInfo'), collCount=$('collCount');
+const stEls=[$('st0'),$('st1'),$('st2')];
+
+let toastT=null; function toast(m,ms=2300){ toastEl.textContent=m; toastEl.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=> toastEl.classList.remove('show'), ms); }
+
+// --- Atlas v2 --------------------------------------------------------------
+let atlas=null, caps={progression:false, identite:false, classement:false, memoire:true};
+function readAtlas(){ try{ if(window.atlasJeu){ atlas=window.atlasJeu; caps=atlas.capacites||caps; return true; } }catch{} return false; }
+readAtlas(); let atlasTries=0; const atlasTimer=setInterval(()=>{ if(readAtlas()){ refreshCap(); clearInterval(atlasTimer);} else if(++atlasTries>20) clearInterval(atlasTimer); },140);
+window.addEventListener('message', e=>{ if(e&&e.data&&(e.data.type==='atlasJeu:ready'||e.data.atlasJeu)){ readAtlas(); refreshCap(); } });
+function refreshCap(){
+  const hp=!!caps.progression, hc=!!caps.classement, hi=!!caps.identite;
+  capInfo.textContent = hp?'progression · compte':'mémoire locale';
+  if(hc) capInfo.textContent+=' · classement';
+  if(hi && atlas && atlas.identite && atlas.identite.pseudo) capInfo.textContent+=' · '+atlas.identite.pseudo;
+  if(hp) saveInfo.textContent='progression · compte Atlas';
+  const lb=$('lbInfo'); if(lb) lb.textContent = hc ? 'Classement actif — envoi à chaque lanterne.' : 'Progression locale — pas de classement hors ligne.';
+}
+refreshCap();
+
+// --- Save ------------------------------------------------------------------
+const LS_KEY='lantern-mender-v1';
+function defaultSave(){ return {bestScore:0, lanterns:[0,0,0,0,0], seenIntro:false, bestLanterns:0}; }
+function loadSave(){
+  try{ if(atlas && typeof atlas.charger==='function'){ const d=atlas.charger(); if(d && typeof d==='object' && Object.keys(d).length) return {...defaultSave(), ...d}; } }catch{}
+  try{ const raw=localStorage.getItem(LS_KEY); if(raw) return {...defaultSave(), ...JSON.parse(raw)}; }catch{}
+  return defaultSave();
+}
+function saveSave(s){ try{ localStorage.setItem(LS_KEY, JSON.stringify(s)); }catch{} try{ if(atlas && typeof atlas.sauver==='function') atlas.sauver(s); }catch{} }
+let SAVE=loadSave();
+if(readAtlas()){ try{ const d=atlas.charger(); if(d && Array.isArray(d.lanterns) && d.bestScore > SAVE.bestScore){ SAVE={...SAVE,...d}; } }catch{} }
+
+// --- Audio -----------------------------------------------------------------
+let AC=null, muted=false;
+try{ if(localStorage.getItem('lantern-mute')==='1') muted=true; }catch{}
+function ensureAC(){ if(AC) return; try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch{} }
+function tone(f,dur=0.14,type='sine',gain=0.11,when=0,slide){
+  if(muted||!AC) return; const o=AC.createOscillator(), gg=AC.createGain(); o.type=type; o.frequency.value=f;
+  if(slide) o.frequency.linearRampToValueAtTime(slide, AC.currentTime+when+dur);
+  gg.gain.value=gain; o.connect(gg).connect(AC.destination);
+  const t=AC.currentTime+when; gg.gain.setValueAtTime(gain,t); gg.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.start(t); o.stop(t+dur+0.02);
+}
+function sfxGrab(){ ensureAC(); tone(520,0.09,'triangle',0.07); }
+function sfxSnap(){ ensureAC(); tone(720,0.10,'sine',0.10); tone(960,0.10,'triangle',0.05,0.04); }
+function sfxPaper(){ ensureAC(); tone(220,0.18,'sawtooth',0.04); tone(440,0.16,'triangle',0.06,0.03); }
+function sfxSilk(){ ensureAC(); [0,7].forEach((st,j)=> tone(330*Math.pow(2,st/12),0.22,'sine',0.08, j*0.07)); }
+function sfxFlameOk(){ ensureAC(); tone(880,0.12,'sine',0.09); }
+function sfxBurn(){ ensureAC(); tone(140,0.28,'square',0.07); tone(100,0.30,'sawtooth',0.04,0.06); }
+function sfxWin(){ ensureAC(); [0,4,7,12,16].forEach((st,j)=> tone(294*Math.pow(2,st/12),0.32,'sine',0.10, j*0.09)); }
+if(muted) $('btnMute').textContent='🔇';
+
+// --- Lanterns --------------------------------------------------------------
+const LANTERNS=[
+  {name:"Akari du seuil", short:"Akari", dents:3, tension:[38,62], flame:[34,62], accent:"#92400e", desc:"Trois bosses simples — pour apprendre la main."},
+  {name:"Chōchin du marché", short:"Marché", dents:3, tension:[40,60], flame:[38,62], accent:"#b45309", desc:"Le marché l’a bousculée, la soie a plissé."},
+  {name:"Tōrō des enfants", short:"Tōrō", dents:4, tension:[44,59], flame:[40,60], accent:"#a16207", desc:"Quatre impacts, une soie plus capricieuse."},
+  {name:"Lanterne du pont", short:"Pont", dents:4, tension:[46,60], flame:[42,58], accent:"#78350f", desc:"Le vent du pont — la flamme tremble fort."},
+  {name:"Grande lanterne du temple", short:"Temple", dents:5, tension:[48,60], flame:[43,57], accent:"#7c2d12", desc:"Cinq bosses, soie fine et flamme exigeante."},
+];
+let W=900,H=600,DPR=Math.min(2, window.devicePixelRatio||1);
+let level=1; // 1..5
+{ // restore level from save
+  const done=SAVE.lanterns.filter(v=>v===1).length;
+  const firstZero=SAVE.lanterns.findIndex(v=>v===0);
+  if(done===5) level=5;
+  else if(firstZero>=0) level=firstZero+1;
+  else level=1;
+}
+let score=SAVE.bestScore||0, bursts=[], finished=false, paused=false, lastT=0;
+let step=0; // 0 papier 1 soie 2 flamme
+let dents=[]; // {side,y,off,targetOff,locked}
+let selDent=0;
+let tension=50, tensionHold=0, tensionDone=false;
+let flame=10, flameHold=0, flameDone=false, flamePress=false;
+let lanternDoneTimer=0;
+let stepStartTime=performance.now();
+let lanternStart=performance.now();
+let grabDent=null, grabOffset=0, isDragging=false, grabStartX=0, selectedHandle=null;
+
+function makeDents(n){
+  dents=[];
+  // y distribution
+  for(let i=0;i<n;i++){
+    const y = 0.22 + (i+0.5)*(0.58/n) + (Math.random()-0.5)*0.04;
+    const side = i%2===0 ? -1 : 1; // -1 left 1 right, alternate
+    const depth = 18 + Math.random()*14 + (n>=4? 4:0);
+    const off = -depth - Math.random()*6; // negative inward
+    dents.push({side, y, off, initOff:off, locked:false, snap:0});
+  }
+  // shuffle a bit so not strictly alternating visual order
+  // keep order but already alternating is good for visibility
+  selDent=0;
+  tension = 22 + Math.random()*56; // random start
+  tensionHold=0; tensionDone=false;
+  flame=8 + Math.random()*12; flameHold=0; flameDone=false;
+  step=0; stepStartTime=performance.now();
+  updateStepsUI();
+  updateHint();
+  selectedHandle=null;
+}
+
+function layoutLevel(n){
+  level=Math.max(1,Math.min(5,n));
+  const L=LANTERNS[level-1];
+  makeDents(L.dents);
+  bursts=[]; finished=false; paused=false; flamePress=false; lanternStart=performance.now();
+  updateHeader();
+  hideOverlay();
+  // center is fixed handled in draw via constants
+}
+
+function updateHeader(){
+  const done=SAVE.lanterns.filter(v=>v===1).length;
+  const L=LANTERNS[level-1];
+  titleEl.textContent=`Atelier — ${done}/5 lanternes`;
+  subEl.textContent = `${L.name} · lanterne ${level}/5`;
+  progBar.style.width=(done/5*100).toFixed(1)+'%'; progText.textContent=Math.round(done/5*100)+'%';
+  progBar.parentElement.setAttribute('aria-valuenow', String(Math.round(done/5*100)));
+  scoreEl.textContent=String(score);
+  lanternEl.textContent=`Lanterne ${level}/5`;
+  collCount.textContent=`(${done}/5)`;
+  updateStepsUI();
+  updateHint();
+  stepEl.textContent = step===0?'Papier': step===1?'Soie':'Flamme';
+}
+function updateStepsUI(){
+  stEls.forEach((el,i)=>{
+    el.classList.remove('on','done');
+    const ic=el.querySelector('i');
+    if(i<step){ el.classList.add('done'); if(ic) ic.textContent='✓'; }
+    else if(i===step){ el.classList.add('on'); if(ic) ic.textContent=String(i+1); }
+    else { if(ic) ic.textContent=String(i+1); }
+  });
+  stepEl.textContent = step===0?'Papier': step===1?'Soie':'Flamme';
+}
+function updateHint(){
+  if(step===0) hintChip.textContent='🖐️ Glisse les bosses vers l’extérieur';
+  else if(step===1) hintChip.textContent='↔️ Glisse la soie — trouve la zone verte';
+  else hintChip.textContent='🔥 Maintiens la flamme dans le vert';
+}
+
+// --- Overlays --------------------------------------------------------------
+function show(html){ overlay.innerHTML=html; overlay.style.pointerEvents='auto'; paused=true; }
+function hideOverlay(){ overlay.innerHTML=''; overlay.style.pointerEvents='none'; paused=false; lastT=performance.now(); }
+
+function showIntro(){
+  show(`<div class="card" role="dialog" aria-label="Bienvenue">
+    <div class="badge">🏮 atelier ouvert</div>
+    <h2>Le festival a rendu ses lanternes cabossées</h2>
+    <p>Cinq lanternes à sauver, trois gestes par lanterne :<br><b style="color:#92400e">1. Redresse</b> le papier cabossé en glissant les bosses,<br><b style="color:#92400e">2. Retends</b> la soie jusqu’à la zone verte,<br><b style="color:#92400e">3. Rallume</b> en maintenant la flamme sans la brûler.</p>
+    <p style="font-size:11px;color:var(--muted);margin-top:8px">Astuce : le papier craque si tu force trop, la soie se déchire si tu tends trop, la flamme rougit si tu pousses trop.</p>
+    <div class="row">
+      <button class="btn primary" id="btnGo">Commencer</button>
+      <button class="btn" id="btnHow">Détails</button>
+    </div>
+    <div class="hint">Sauvegarde : ${caps.progression?'compte Atlas':'mémoire locale'} · 5 lanternes · classement en desc — plus de lanternes gagne</div>
+  </div>`);
+  $('btnGo')?.addEventListener('click', ()=>{ SAVE.seenIntro=true; saveSave(SAVE); hideOverlay(); toast('Lanterne 1 — redresse le papier 🖐️'); });
+  $('btnHow')?.addEventListener('click', showHelp);
+}
+function showHelp(){
+  show(`<div class="card" role="dialog" aria-label="Aide">
+    <div class="badge">✦ gestes du réparateur</div>
+    <h2>Trois gestes</h2>
+    <div style="text-align:left;font-size:12px;color:#7c2d12;line-height:1.55;margin:8px 0">
+      <b style="color:#92400e">Papier — redressement :</b> la lanterne est cabossée. Chaque bosse a une poignée. <b>Glisse horizontalement</b> vers l’extérieur jusqu’au clic. Le cercle doré t’indique la bonne distance. <kbd>Tab</kbd> change de bosse, <kbd>←→</kbd> ajuste finement.<br>
+      <b>Soie — tension :</b> fais glisser le curseur sous la lanterne. La soie ondule si c’est mou, rougit si c’est trop tendu. <b>Reste 0,7&nbsp;s dans le vert</b>.<br>
+      <b>Flamme — souffle :</b> <b>maintiens appuyé</b> sur la lanterne (ou <kbd>Espace</kbd>) pour faire grandir la flamme. Relâche pour la faire baisser. <b>Tiens 1,1&nbsp;s dans le vert</b> sans brûler le papier. Si tu pousses dans le rouge, la flamme s’affole.<br>
+      <b>Score :</b> 250 par lanterne + bonus rapidité et finesse. Classement en <i>desc</i> sur le nombre de lanternes puis les points.
+    </div>
+    <div class="row">
+      <button class="btn primary" id="btnOk">Compris</button>
+      <button class="btn" id="btnColl2">Collection</button>
+    </div>
+  </div>`);
+  $('btnOk')?.addEventListener('click', hideOverlay);
+  $('btnColl2')?.addEventListener('click', ()=>{ hideOverlay(); openCollection(); });
+}
+function showStepToast(n){
+  if(n===1) toast('Soie — retends jusqu’au vert ↔️',1800);
+  else if(n===2) toast('Flamme — maintiens dans le vert 🔥',1800);
+}
+function showLanternWin(){
+  const L=LANTERNS[level-1]; const done=SAVE.lanterns.filter(v=>v===1).length;
+  const isLast = done===5;
+  const totalScore=score;
+  const isPerfect = (performance.now()-lanternStart)< 22000; // quick?
+  show(`<div class="card" role="dialog" aria-label="Lanterne réparée">
+    <div class="badge">✦ lanterne rendue</div>
+    <h2 style="color:#7c2d12">${L.name} — allumée</h2>
+    <p>${L.desc}</p>
+    <div style="margin:10px auto 0;width:120px;height:120px;border-radius:16px;background:radial-gradient(160px 100px at 38% 28%,#fffbeb,#fdf6e3 55%,#fde68a 100%);border:1.5px solid #d4a017;box-shadow:0 10px 22px #7c3a0a18;display:grid;place-items:center;position:relative;overflow:hidden">
+      <div style="font-size:46px;filter:drop-shadow(0 6px 12px #92400e55)">🏮</div>
+      <div style="position:absolute;inset:0;background:radial-gradient(80px 60px at 50% 45%,rgba(245,158,11,0.30),transparent 68%)"></div>
+      <div style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:10px;background:#92400e;color:#fffbeb;padding:2px 7px;border-radius:999px;font-weight:800;letter-spacing:.06em">✔ LUIT</div>
+    </div>
+    <div style="margin-top:10px;font-size:11px;color:var(--muted)">Score <b style="color:#92400e">${totalScore}</b> · ${done}/5 lanternes ${isPerfect?'· ✦ geste parfait':''}</div>
+    <div class="row">
+      ${isLast ? `<button class="btn primary" id="btnVoirColl">Collection</button><button class="btn" id="btnRejouer">Tout recommencer</button>` : `<button class="btn primary" id="btnNext">${level<5? 'Lanterne suivante — '+LANTERNS[level].short : 'Terminer'}</button><button class="btn" id="btnCollWin">Collection</button>`}
+      ${caps.classement? `<button class="btn small" id="btnLB">Classement</button>`:''}
+      <button class="btn small ghost" id="btnShare">Partager</button>
+    </div>
+    ${isLast? `<p style="margin-top:10px;color:#6a9a3a;font-weight:700">🌙 Les cinq lanternes luisent à nouveau au-dessus de l’atelier.</p>`:''}
+  </div>`);
+  $('btnNext')?.addEventListener('click', ()=>{ if(level<5){ level++; layoutLevel(level); } else { showFinal(); } });
+  $('btnCollWin')?.addEventListener('click', ()=>{ hideOverlay(); openCollection(); });
+  $('btnVoirColl')?.addEventListener('click', ()=>{ hideOverlay(); openCollection(); });
+  $('btnRejouer')?.addEventListener('click', ()=>{ SAVE.lanterns=[0,0,0,0,0]; score=0; level=1; saveSave(SAVE); updateHeader(); layoutLevel(1); hideOverlay(); });
+  $('btnShare')?.addEventListener('click', async ()=>{
+    const txt=`Le Réparateur de Lanternes — ${done}/5 lanternes, ${score} pts 🏮`;
+    try{ if(navigator.share) await navigator.share({title:document.title, text:txt, url:location.href}); else await navigator.clipboard.writeText(txt+' '+location.href); toast('Lien copié'); }catch{ toast(txt); }
+  });
+  $('btnLB')?.addEventListener('click', async ()=>{
+    if(!atlas || !caps.classement) return toast('Classement hors ligne');
+    try{ const lb=await atlas.classement(20); const lines=(lb?.entrees||lb?.entries||[]).map((e,i)=> `${i+1}. ${e.pseudo||e.name||'—'} — ${e.score} ${lb.unite||'lanternes'}`).join('\n'); alert('Classement — '+(lb?.titre||'Lanternes réparées')+'\n'+(lines||'Pas encore de scores')); }catch{ toast('Classement indisponible'); }
+  });
+}
+function showFinal(){
+  const done=SAVE.lanterns.filter(v=>v===1).length;
+  show(`<div class="card" role="dialog" aria-label="Atelier terminé">
+    <div class="badge">🏮 atelier complet</div>
+    <h2>Toutes les lanternes respirent</h2>
+    <p>Cinq papiers redressés, cinq soies retendues, cinq flammes tenues.<br>Le festival peut recommencer.</p>
+    <div style="margin:10px auto 0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      ${LANTERNS.map((L,i)=> `<div style="width:56px;height:72px;border-radius:10px;background:${SAVE.lanterns[i]?'linear-gradient(180deg,#fffbeb,#fde68a)':'#fff7ed'};border:1.5px solid ${SAVE.lanterns[i]?'#d4a017':'#f0c9a0'};display:grid;place-items:center;font-size:22px;box-shadow:0 6px 14px #0001">${SAVE.lanterns[i]?'🏮':'○'}<div style="font-size:8px;color:var(--muted);font-weight:800">${L.short}</div></div>`).join('')}
+    </div>
+    <div style="margin-top:10px;font-size:11px;color:var(--muted)">Score final <b style="color:#92400e">${score}</b> · 5/5 lanternes</div>
+    <div class="row">
+      <button class="btn primary" id="btnFinalColl">Revoir la collection</button>
+      <button class="btn" id="btnAgain">Refaire l’atelier</button>
+      ${caps.classement? `<button class="btn small" id="btnLB2">Classement</button>`:''}
+    </div>
+  </div>`);
+  $('btnFinalColl')?.addEventListener('click', ()=>{ hideOverlay(); openCollection(); });
+  $('btnAgain')?.addEventListener('click', ()=>{ SAVE.lanterns=[0,0,0,0,0]; score=0; level=1; saveSave(SAVE); layoutLevel(1); hideOverlay(); });
+  $('btnLB2')?.addEventListener('click', async ()=>{
+    if(!atlas || !caps.classement) return toast('Classement hors ligne');
+    try{ const lb=await atlas.classement(20); const lines=(lb?.entrees||lb?.entries||[]).map((e,i)=> `${i+1}. ${e.pseudo||e.name||'—'} — ${e.score} ${lb.unite||'lanternes'}`).join('\n'); alert('Classement — '+(lb?.titre||'Lanternes réparées')+'\n'+(lines||'Pas encore de scores')); }catch{ toast('Classement indisponible'); }
+  });
+}
+
+// --- Collection ------------------------------------------------------------
+function openCollection(){
+  const grid=$('collGrid'); grid.innerHTML='';
+  LANTERNS.forEach((L,i)=>{
+    const done=SAVE.lanterns[i]===1;
+    const d=document.createElement('div'); d.className='tile'+(done?' done':'');
+    d.innerHTML=`
+      <div class="thumb" style="background:radial-gradient(300px 160px at 50% 22%,#fffbeb,#fde68a)">
+        <div style="width:64px;height:80px;border-radius:12px;background:${done?'#fefce8':'#fffbeb'};border:1.5px solid ${done?'#d4a017':'#f0c9a0'};display:grid;place-items:center;box-shadow:0 6px 14px #0001;position:relative;overflow:hidden">
+          <div style="font-size:30px">${done?'🏮':'○'}</div>
+          <div style="position:absolute;inset:0;background:${done?'radial-gradient(60px 44px at 50% 40%,rgba(245,158,11,0.28),transparent 70%)':'none'}"></div>
+          <div style="position:absolute;bottom:4px;left:50%;transform:translateX(-50%);font-size:7px;font-weight:800;letter-spacing:.08em;background:${done?'#92400e':'#fffbeb'};color:${done?'#fff':'#b45309'};border:1px solid #e7c9a0;padding:1px 5px;border-radius:999px;white-space:nowrap">${done?'allumée':'éteinte'}</div>
+        </div>
+        <span style="position:absolute;right:8px;top:8px;background:${done?'#92400e':'#fffbeb'};color:${done?'#fff':'#b45309'};border:1px solid #e7c9a0;font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px">${done?'réparée':'à faire'}</span>
+      </div>
+      <div class="tag">Lanterne ${i+1} · ${done? '✓': '○'} ${L.dents} bosses · soie + flamme</div>
+      <h4>${L.name}</h4>
+      <p>${L.desc}</p>
+      <button class="btn small" data-go="${i+1}" style="margin-top:8px">${done?'Revoir':'Réparer'}</button>
+    `;
+    grid.appendChild(d);
+  });
+  grid.querySelectorAll('[data-go]').forEach(b=>{
+    b.addEventListener('click', ()=>{ level=parseInt(b.getAttribute('data-go'),10); layoutLevel(level); closeCollection(); toast(`Lanterne ${level} — ${LANTERNS[level-1].short}`); });
+  });
+  $('collection').classList.add('open'); $('collection').setAttribute('aria-hidden','false'); paused=true;
+}
+function closeCollection(){ $('collection').classList.remove('open'); $('collection').setAttribute('aria-hidden','true'); paused=false; lastT=performance.now(); }
+function toggleCollection(){ if($('collection').classList.contains('open')) closeCollection(); else openCollection(); }
+
+// --- Geometry & drawing helpers --------------------------------------------
+const CX=450, CY=276, LW=210, LH=214; // lantern size
+function dentEffect(yNorm){ // y 0..1 within lantern
+  let off=0;
+  for(const d of dents){
+    const dy = (yNorm - d.y)*10;
+    const w = 0.95; // gaussian width
+    const inf = Math.exp(-(dy*dy)/(w*w));
+    off += d.off * inf * 0.92;
+  }
+  return off;
+}
+function lanternPoly(){
+  const steps=28;
+  const pts=[];
+  // left edge top->bottom
+  for(let i=0;i<=steps;i++){
+    const t=i/steps, y = (CY - LH/2) + t*LH;
+    const yN = t;
+    const baseX = CX - LW/2 - (Math.abs(t-0.5)*8); // slight taper perspective
+    const off = dentEffect(yN);
+    pts.push({x:baseX + off, y});
+  }
+  // right edge bottom->top
+  for(let i=steps;i>=0;i--){
+    const t=i/steps, y = (CY - LH/2) + t*LH;
+    const yN = t;
+    const baseX = CX + LW/2 + (Math.abs(t-0.5)*8);
+    const off = dentEffect(yN);
+    pts.push({x:baseX - off, y}); // off is negative so - off pushes inward opposite side? For right side dent off negative should move left, so base -|off| => base+off (since off negative) Actually off negative should move inward (left for right side). So base + off works too. Let's mirror: for right side inward to left is negative, so base + off.
+    // correction: replace with base + off mirrored sign? We want symmetric: left inward is positive (to right), right inward is negative (to left). Our dents have side sign, but dentEffect sums without side? Need per side handling.
+  }
+  // Actually need separate per-side dents. So recompute with side filtering.
+  return pts;
+}
+function draw(){
+  g.setTransform(DPR,0,0,DPR,0,0);
+  g.clearRect(0,0,W,H);
+  // festival night sky + ground
+  // sky gradient already via CSS, but add interior glows
+  // wooden bench top
+  g.fillStyle='#3b2312';
+  g.fillRect(0,H-78,W,78);
+  g.fillStyle='rgba(255,255,255,0.04)';
+  for(let x=0;x<W;x+=44){ g.fillRect(x, H-78, 2, 78); }
+  // bench highlight
+  g.fillStyle='rgba(253,246,227,0.10)'; g.fillRect(0,H-78,W,4);
+  // paper under lantern shadow oval
+  g.fillStyle='rgba(0,0,0,0.18)'; g.beginPath(); g.ellipse(CX, CY+LH/2+22, 112, 18, 0,0,Math.PI*2); g.fill();
+  // hanging string
+  g.strokeStyle='rgba(60,30,12,0.55)'; g.lineWidth=1.2;
+  g.beginPath(); g.moveTo(CX, 18); g.lineTo(CX, CY - LH/2 - 10); g.stroke();
+  g.fillStyle='#1c1917'; g.beginPath(); g.arc(CX, 18, 3,0,Math.PI*2); g.fill();
+  g.fillStyle='rgba(255,255,255,0.12)'; g.fillRect(CX-1,18,2, CY - LH/2 - 10);
+  // ---- lantern polygon with per-side dents ----
+  // build polygon points with side-aware effect
+  const steps=30;
+  const poly=[];
+  for(let i=0;i<=steps;i++){
+    const t=i/steps, y = (CY - LH/2) + t*LH, yN=t;
+    let off=0;
+    for(const d of dents){ if(d.side===-1){ const dy=(yN-d.y)*11; const w=0.88; off+= d.off * Math.exp(-(dy*dy)/(w*w)); } }
+    const baseX = CX - LW/2 - Math.abs(t-0.5)*10;
+    poly.push({x:baseX + (-off)*0.95, y}); // off negative => + => moves right inward for left side
+  }
+  for(let i=steps;i>=0;i--){
+    const t=i/steps, y = (CY - LH/2) + t*LH, yN=t;
+    let off=0;
+    for(const d of dents){ if(d.side===1){ const dy=(yN-d.y)*11; const w=0.88; off+= d.off * Math.exp(-(dy*dy)/(w*w)); } }
+    const baseX = CX + LW/2 + Math.abs(t-0.5)*10;
+    poly.push({x:baseX + off*0.95, y}); // right side off negative moves left
+  }
+  // soft outer glow when lit steps
+  if(step>=1){
+    g.save(); g.shadowColor='rgba(245,158,11,0.32)'; g.shadowBlur=22; g.fillStyle='rgba(253,230,138,0.22)';
+    g.beginPath(); g.moveTo(poly[0].x, poly[0].y); for(let i=1;i<poly.length;i++) g.lineTo(poly[i].x, poly[i].y); g.closePath(); g.fill(); g.restore();
+  }
+  // paper fill
+  g.fillStyle='#fdf6e3';
+  // subtle paper gradient based on flame
+  const flameNorm = Math.max(0, Math.min(1, (flame-10)/85));
+  if(step===2){
+    const grd=g.createLinearGradient(CX, CY-LH/2, CX, CY+LH/2);
+    grd.addColorStop(0,'#fdf6e3');
+    grd.addColorStop(0.5, `rgba(254,243,199,${0.9+flameNorm*0.1})`);
+    grd.addColorStop(1,'#fde68a');
+    g.fillStyle=grd;
+  }
+  g.shadowColor='rgba(0,0,0,0.18)'; g.shadowBlur=14; g.shadowOffsetY=6;
+  g.beginPath(); g.moveTo(poly[0].x, poly[0].y); for(let i=1;i<poly.length;i++) g.lineTo(poly[i].x, poly[i].y); g.closePath(); g.fill();
+  g.shadowBlur=0; g.shadowOffsetY=0;
+  // paper fibers
+  g.save(); g.globalAlpha=0.07; g.clip(); // clip to poly
+  g.beginPath(); g.moveTo(poly[0].x,poly[0].y); for(let i=1;i<poly.length;i++) g.lineTo(poly[i].x,poly[i].y); g.closePath();
+  for(let i=0;i<180;i++){ const x=CX - LW/2 + Math.random()*LW, y=CY - LH/2 + Math.random()*LH; g.fillStyle=Math.random()<0.5?'#7c3a0a':'#fff'; g.fillRect(x,y,1,1); }
+  g.restore();
+  // vertical ribs (bamboo)
+  g.strokeStyle='rgba(124,58,10,0.28)'; g.lineWidth=1.1;
+  const ribXs=[-0.33,-0.10,0.10,0.33].map(k=> CX + k*LW);
+  for(const rx of ribXs){
+    g.beginPath();
+    g.moveTo(rx- Math.abs(0.12*LW*0.04), CY - LH/2 +2);
+    g.lineTo(rx+ Math.abs(0.12*LW*0.04), CY + LH/2 -2);
+    g.stroke();
+    // bamboo highlight
+    g.strokeStyle='rgba(255,255,255,0.22)'; g.lineWidth=0.7;
+    g.beginPath(); g.moveTo(rx+1.2, CY - LH/2 +4); g.lineTo(rx+1.6, CY + LH/2 -4); g.stroke();
+    g.strokeStyle='rgba(124,58,10,0.28)'; g.lineWidth=1.1;
+  }
+  // horizontal paper seams
+  g.strokeStyle='rgba(124,58,10,0.08)'; g.lineWidth=0.8;
+  for(const yy of [CY - LH/2 + LH*0.32, CY - LH/2 + LH*0.66]){
+    g.beginPath(); g.moveTo(CX - LW/2 +6, yy); g.lineTo(CX + LW/2 -6, yy); g.stroke();
+  }
+  // bamboo rings top/bottom
+  function drawRing(y, w, h){
+    g.fillStyle='#92400e'; g.strokeStyle='#7c2d12'; g.lineWidth=1.2;
+    g.beginPath(); g.ellipse(CX, y, w/2+10, h, 0,0,Math.PI*2); g.fill(); g.stroke();
+    g.fillStyle='rgba(255,255,255,0.14)'; g.beginPath(); g.ellipse(CX-22, y-2, w*0.18, h*0.42, -0.3,0,Math.PI*2); g.fill();
+    // wood grain
+    g.strokeStyle='rgba(0,0,0,0.12)'; g.lineWidth=0.7;
+    g.beginPath(); g.ellipse(CX, y, w/2+2, h*0.62, 0,0,Math.PI*2); g.stroke();
+  }
+  drawRing(CY - LH/2, LW+26, 10);
+  drawRing(CY + LH/2, LW+26, 10);
+  // inner glow for flame step
+  if(step===2){
+    g.save(); g.globalAlpha= 0.18 + flameNorm*0.18;
+    const grd2=g.createRadialGradient(CX, CY+8, 8, CX, CY+8, 96);
+    grd2.addColorStop(0,'rgba(245,158,11,0.9)'); grd2.addColorStop(0.45,'rgba(251,146,60,0.35)'); grd2.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=grd2; g.beginPath(); g.ellipse(CX, CY+10, 74, 54, 0,0,Math.PI*2); g.fill(); g.restore();
+    // wick
+    g.fillStyle='#292524'; g.fillRect(CX-2, CY+28, 4, 18);
+    g.fillStyle='#44403c'; g.fillRect(CX-1, CY+28, 2, 12);
+    // flame shape
+    const flick = Math.sin(Date.now()*0.012 + level)*2.2;
+    const fh = 18 + flame*0.62 + Math.sin(Date.now()*0.018)*1.6;
+    const fw = 10 + flame*0.14;
+    const fx=CX + flick*0.4, fy= CY+26 - fh*0.42;
+    // outer flame
+    g.fillStyle = flame>68 ? 'rgba(239,68,68,0.95)' : flame<34 ? 'rgba(180,150,90,0.45)' : 'rgba(245,158,11,0.98)';
+    g.shadowColor= flame>68 ? 'rgba(239,68,68,0.7)' : 'rgba(245,158,11,0.7)'; g.shadowBlur=14;
+    g.beginPath();
+    g.moveTo(fx, fy - fh*0.52);
+    g.bezierCurveTo(fx+fw*0.9, fy - fh*0.10, fx+fw*0.55, fy+ fh*0.38, fx, fy+ fh*0.48);
+    g.bezierCurveTo(fx-fw*0.55, fy+ fh*0.38, fx-fw*0.9, fy - fh*0.10, fx, fy - fh*0.52);
+    g.closePath(); g.fill(); g.shadowBlur=0;
+    // inner core
+    g.fillStyle='#fef3c7'; g.globalAlpha=0.96;
+    g.beginPath();
+    g.moveTo(fx, fy - fh*0.24);
+    g.bezierCurveTo(fx+fw*0.42, fy - fh*0.02, fx+fw*0.22, fy+ fh*0.22, fx, fy+ fh*0.28);
+    g.bezierCurveTo(fx-fw*0.22, fy+ fh*0.22, fx-fw*0.42, fy - fh*0.02, fx, fy - fh*0.24);
+    g.closePath(); g.fill(); g.globalAlpha=1;
+    // flame highlight
+    g.fillStyle='rgba(255,255,255,0.72)'; g.beginPath(); g.ellipse(fx-3, fy- fh*0.06, 2.2, 4.5, -0.2,0,Math.PI*2); g.fill();
+    // overheating cracks on paper if flame too high
+    if(flame>72){
+      g.strokeStyle='rgba(127,29,29,0.38)'; g.lineWidth=1.2;
+      for(let k=0;k<3;k++){ const yy= CY - LH/2 + 38 + k*44 + Math.random()*6; g.beginPath(); g.moveTo(CX - LW/2 +14, yy); g.quadraticCurveTo(CX + (Math.random()-0.5)*14, yy+6, CX + LW/2 -14, yy+2); g.stroke(); }
+    }
+  } else {
+    // wick dim when not flame step but show faint
+    g.fillStyle='rgba(41,37,36,0.55)'; g.fillRect(CX-1.5, CY+28, 3, 14);
+  }
+  // dents handles for step 0
+  if(step===0){
+    for(let i=0;i<dents.length;i++){
+      const d=dents[i];
+      const y = (CY - LH/2) + d.y*LH;
+      const baseX = d.side===-1 ? (CX - LW/2 - Math.abs(d.y-0.5)*10) : (CX + LW/2 + Math.abs(d.y-0.5)*10);
+      const handleX = baseX + (d.side===-1 ? (-d.off)*0.95 : d.off*0.95); // mirrored earlier, keep consistent with poly: left handle moves with -off, right with off
+      // actually compute handle consistent with poly off sign: left poly x = base - off? Wait we did left poly x = base + (-off)*0.95 where off negative. So handleX = that left edge x.
+      // For uniform: left edge x = base + (-off)*0.95, right edge x= base+ off*0.95
+      const hx = handleX;
+      const isSel = i===selDent;
+      const locked = d.locked;
+      const prog = Math.max(0, Math.min(1, 1 - Math.abs(d.off)/22));
+      // line from edge to handle
+      g.strokeStyle= locked? 'rgba(212,160,23,0.55)' : 'rgba(124,58,10,0.22)'; g.lineWidth=1;
+      g.beginPath();
+      const edgeX = d.side===-1 ? (CX - LW/2 - Math.abs(d.y-0.5)*10 + (-d.off)*0.95) : (CX + LW/2 + Math.abs(d.y-0.5)*10 + d.off*0.95);
+      // Actually handle is at edge, so line zero length? Let's draw outward arrow instead: handle offset from ideal edge
+      // Show dent depth indicator: ideal edge vs current
+      const idealX = d.side===-1 ? (CX - LW/2 - Math.abs(d.y-0.5)*10) : (CX + LW/2 + Math.abs(d.y-0.5)*10);
+      if(!locked){
+        g.setLineDash([4,4]); g.beginPath(); g.moveTo(idealX, y); g.lineTo(hx, y); g.stroke(); g.setLineDash([]);
+        // arrow
+        g.fillStyle='rgba(146,64,14,0.35)'; g.beginPath(); g.moveTo(idealX + (d.side===-1? -8:8), y-5); g.lineTo(idealX, y); g.lineTo(idealX + (d.side===-1? -8:8), y+5); g.closePath(); g.fill();
+      }
+      // handle circle
+      g.fillStyle= locked? '#fefce8' : (isSel? '#fffbeb' : '#fff');
+      g.strokeStyle= locked? '#d4a017' : (isSel? '#92400e' : '#d6c7b8');
+      g.lineWidth= locked? 2.2 : (isSel? 2:1.4);
+      g.shadowColor='rgba(0,0,0,0.18)'; g.shadowBlur= locked? 0:6; g.shadowOffsetY=2;
+      g.beginPath(); g.arc(hx, y, locked?7:9, 0,Math.PI*2); g.fill(); g.stroke(); g.shadowBlur=0; g.shadowOffsetY=0;
+      if(!locked){
+        // inner dot
+        g.fillStyle='rgba(146,64,14,0.55)'; g.beginPath(); g.arc(hx, y, 2.2,0,Math.PI*2); g.fill();
+        // progress ring around handle
+        g.strokeStyle='rgba(212,160,23,0.85)'; g.lineWidth=2; g.beginPath(); g.arc(hx, y, 11, -Math.PI/2, -Math.PI/2 + prog*Math.PI*2); g.stroke();
+      } else {
+        g.fillStyle='#d4a017'; g.font='700 10px system-ui'; g.textAlign='center'; g.textBaseline='middle'; g.fillText('✓', hx, y+0.5); g.textAlign='left'; g.textBaseline='alphabetic';
+      }
+      // dent label
+      g.fillStyle='rgba(124,58,10,0.55)'; g.font='700 9px system-ui'; g.textAlign='center';
+      g.fillText(locked?'ok':`${Math.abs(Math.round(d.off))}mm`, hx, y+18);
+      g.textAlign='left';
+    }
+  }
+  // tension slider for step 1
+  if(step===1){
+    const L=LANTERNS[level-1];
+    const trackY = CY + LH/2 + 46;
+    const trackX = CX - 132, trackW=264, trackH=12;
+    // track bg
+    g.fillStyle='rgba(28,25,23,0.72)'; g.strokeStyle='rgba(255,255,255,0.14)'; g.lineWidth=1;
+    roundRect(g,trackX, trackY, trackW, trackH, 6); g.fill(); g.stroke();
+    // optimal zone
+    const optL = trackX + (L.tension[0]/100)*trackW, optR= trackX + (L.tension[1]/100)*trackW;
+    g.fillStyle='rgba(212,160,23,0.18)'; roundRect(g, optL, trackY, optR-optL, trackH, 6); g.fill();
+    g.strokeStyle='rgba(212,160,23,0.55)'; g.lineWidth=1.2; g.strokeRect(optL,trackY,optR-optL,trackH);
+    g.fillStyle='rgba(212,160,23,0.9)'; g.font='700 7px system-ui'; g.textAlign='center'; g.fillText('ZONE', (optL+optR)/2, trackY-7);
+    // current handle
+    const hx = trackX + (tension/100)*trackW;
+    // tension visual on silk: draw silk wrinkles above track
+    // silk panel wrinkles intensity depends on tension deviation
+    const midOpt=(L.tension[0]+L.tension[1])/2, dev=Math.abs(tension - midOpt);
+    const slack = tension < L.tension[0] ? (L.tension[0]-tension)/38 : 0;
+    const overt = tension > L.tension[1] ? (tension - L.tension[1])/38 : 0;
+    // draw silk preview between
+    g.save(); g.globalAlpha=0.86;
+    // silk cloth rect
+    const sx=CX-86, sy=CY - LH/2 + 22, sw=172, sh= LH-42;
+    g.fillStyle='#fdfbf7'; g.strokeStyle='rgba(124,58,10,0.12)'; g.lineWidth=1;
+    roundRect(g,sx,sy,sw,sh,6); g.fill(); g.stroke();
+    // wrinkles
+    g.strokeStyle = slack>0.12? 'rgba(124,58,10,0.18)' : overt>0.12? 'rgba(153,27,27,0.22)' : 'rgba(212,160,23,0.16)';
+    g.lineWidth=1;
+    const wrinkleAmp = slack>0.08? 9+ slack*12 : overt>0.08? 1 : 2 + (1-Math.min(1,dev/22))*1.2;
+    const wrinkleFreq = slack>0.12? 3:5;
+    for(let r=0;r<wrinkleFreq;r++){
+      const yy=sy+14 + r*(sh-28)/(wrinkleFreq-1);
+      g.beginPath(); g.moveTo(sx+10, yy);
+      for(let x=sx+10;x<sx+sw-10;x+=8){ const ph=Math.sin((x-sx)*0.08 + r*1.2)* wrinkleAmp; g.lineTo(x, yy+ph*0.28); }
+      g.stroke();
+    }
+    if(overt>0.15){ // stress lines red
+      g.strokeStyle='rgba(185,28,28,0.35)'; g.lineWidth=1.4;
+      g.beginPath(); g.moveTo(sx+12, sy+sh/2); g.lineTo(sx+sw-12, sy+sh/2); g.stroke();
+      g.beginPath(); g.moveTo(sx+sw/2, sy+10); g.lineTo(sx+sw/2, sy+sh-10); g.stroke();
+    }
+    g.restore();
+    // handle knob
+    g.fillStyle= tension>=L.tension[0] && tension<=L.tension[1] ? '#d4a017' : '#fffbeb';
+    g.strokeStyle= tension>=L.tension[0] && tension<=L.tension[1] ? '#92400e' : '#b45309';
+    g.lineWidth=2; g.shadowColor='rgba(0,0,0,0.22)'; g.shadowBlur=8; g.shadowOffsetY=3;
+    g.beginPath(); g.arc(hx, trackY+trackH/2, 11,0,Math.PI*2); g.fill(); g.stroke(); g.shadowBlur=0; g.shadowOffsetY=0;
+    g.fillStyle= tension>=L.tension[0] && tension<=L.tension[1] ? '#fff' : '#92400e';
+    g.font='900 9px system-ui'; g.textAlign='center'; g.textBaseline='middle';
+    g.fillText(tension>=L.tension[0]&&tension<=L.tension[1]?'✓':'↔', hx, trackY+trackH/2+0.5); g.textAlign='left'; g.textBaseline='alphabetic';
+    // labels
+    g.fillStyle='rgba(255,255,255,0.92)'; g.font='700 9px system-ui'; g.textAlign='left';
+    g.fillText('mou', trackX, trackY+22); g.textAlign='right'; g.fillText('tendu', trackX+trackW, trackY+22); g.textAlign='left';
+    g.fillStyle='rgba(41,37,36,0.72)'; g.font='600 10px system-ui'; g.textAlign='center';
+    g.fillText(Math.round(tension)+'%', hx, trackY+trackH+18);
+    // hold progress ring around handle when in zone
+    if(tension>=L.tension[0] && tension<=L.tension[1] && tensionHold>0){
+      g.strokeStyle='rgba(212,160,23,0.9)'; g.lineWidth=3; g.beginPath(); g.arc(hx, trackY+trackH/2, 16, -Math.PI/2, -Math.PI/2 + Math.min(1,tensionHold/0.72)*Math.PI*2); g.stroke();
+    }
+    g.textAlign='left';
+  }
+  // flame slider for step 2
+  if(step===2){
+    const L=LANTERNS[level-1];
+    const trackX=CX-132, trackW=264, trackY=CY+LH/2+46, trackH=12;
+    // flame track similar
+    g.fillStyle='rgba(28,25,23,0.72)'; g.strokeStyle='rgba(255,255,255,0.14)'; g.lineWidth=1;
+    roundRect(g,trackX,trackY,trackW,trackH,6); g.fill(); g.stroke();
+    const optL=trackX + (L.flame[0]/100)*trackW, optR=trackX + (L.flame[1]/100)*trackW;
+    g.fillStyle='rgba(34,197,94,0.18)'; roundRect(g,optL,trackY,optR-optL,trackH,6); g.fill();
+    g.strokeStyle='rgba(34,197,94,0.62)'; g.lineWidth=1.2; g.strokeRect(optL,trackY,optR-optL,trackH);
+    // danger red zones
+    g.fillStyle='rgba(239,68,68,0.16)'; roundRect(g, trackX+trackW*0.74, trackY, trackW*0.26, trackH,6); g.fill();
+    g.strokeStyle='rgba(239,68,68,0.42)'; g.lineWidth=1; g.beginPath(); g.moveTo(trackX+trackW*0.74,trackY); g.lineTo(trackX+trackW*0.74,trackY+trackH); g.stroke();
+    g.fillStyle='rgba(34,197,94,0.95)'; g.font='700 7px system-ui'; g.textAlign='center'; g.fillText('DOUX', (optL+optR)/2, trackY-7);
+    g.fillStyle='rgba(239,68,68,0.95)'; g.font='700 7px system-ui'; g.fillText('BRÛLE', trackX+trackW*0.87, trackY-7);
+    const hx=trackX + (flame/100)*trackW;
+    // knob
+    const inZone = flame>=L.flame[0] && flame<=L.flame[1];
+    const over = flame>72;
+    g.fillStyle= over? '#ef4444' : inZone? '#22c55e' : '#fffbeb';
+    g.strokeStyle= over? '#991b1b' : inZone? '#15803d' : '#b45309';
+    g.lineWidth=2; g.shadowColor='rgba(0,0,0,0.22)'; g.shadowBlur=8; g.shadowOffsetY=3;
+    g.beginPath(); g.arc(hx, trackY+trackH/2, 11,0,Math.PI*2); g.fill(); g.stroke(); g.shadowBlur=0; g.shadowOffsetY=0;
+    g.fillStyle= over? '#fff' : inZone? '#fff':'#92400e';
+    g.font='900 9px system-ui'; g.textAlign='center'; g.textBaseline='middle';
+    g.fillText(over?'!':inZone?'✓':'•', hx, trackY+trackH/2+0.5); g.textAlign='left'; g.textBaseline='alphabetic';
+    g.fillStyle='rgba(255,255,255,0.92)'; g.font='700 9px system-ui'; g.textAlign='left';
+    g.fillText('éteint', trackX, trackY+22); g.textAlign='right'; g.fillText('vive', trackX+trackW, trackY+22); g.textAlign='left';
+    g.fillStyle='rgba(255,255,255,0.95)'; g.font='700 10px system-ui'; g.textAlign='center';
+    g.fillText(Math.round(flame)+'%', hx, trackY+trackH+18);
+    if(inZone && flameHold>0){
+      g.strokeStyle='rgba(34,197,94,0.92)'; g.lineWidth=3; g.beginPath(); g.arc(hx,trackY+trackH/2,16, -Math.PI/2, -Math.PI/2 + Math.min(1,flameHold/1.10)*Math.PI*2); g.stroke();
+      // countdown text near flame
+      g.fillStyle='rgba(255,255,255,0.92)'; g.font='800 10px system-ui'; g.textAlign='center';
+      g.fillText((1.10 - flameHold).toFixed(1)+'s', CX, CY+LH/2+78);
+    }
+    if(over){
+      g.fillStyle='rgba(239,68,68,0.95)'; g.font='800 11px system-ui'; g.textAlign='center';
+      g.fillText('Trop fort — relâche !', CX, CY+LH/2+78);
+      g.textAlign='left';
+    } else if(inZone){
+      g.fillStyle='rgba(34,197,94,0.95)'; g.font='700 10px system-ui'; g.textAlign='center';
+      g.fillText('Tiens la flamme…', CX, CY+LH/2+78);
+      g.textAlign='left';
+    } else if(flame< L.flame[0]){
+      g.fillStyle='rgba(255,255,255,0.82)'; g.font='700 10px system-ui'; g.textAlign='center';
+      g.fillText('Un peu plus… maintiens appuyé', CX, CY+LH/2+78);
+      g.textAlign='left';
+    }
+  }
+  // lantern name label below board or above rings
+  g.fillStyle='rgba(28,25,23,0.72)'; g.font='800 11px ui-sans-system,system-ui'; g.textAlign='center';
+  g.fillText(LANTERNS[level-1].name.toUpperCase(), CX, CY - LH/2 - 20);
+  g.fillStyle='rgba(120,53,15,0.62)'; g.font='600 9px system-ui'; g.fillText(`${LANTERNS[level-1].short} · ${step===0? dents.filter(d=>d.locked).length+'/'+dents.length+' bosses' : step===1? Math.round(tension)+'% tension' : Math.round(flame)+'% souffle'}`, CX, CY - LH/2 - 9);
+  g.textAlign='left';
+  // bursts
+  for(const b of bursts){
+    g.globalAlpha=Math.max(0,b.life)*0.92; g.fillStyle=b.col||'#f59e0b'; g.shadowColor=b.col||'#f59e0b'; g.shadowBlur=6;
+    g.beginPath(); g.arc(b.x,b.y,b.r,0,Math.PI*2); g.fill(); g.shadowBlur=0; g.globalAlpha=1;
+  }
+}
+function roundRect(ctx,x,y,w,h,r){ r=Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+
+// --- Input ---------------------------------------------------------------
+function getPos(e){
+  const rect=c.getBoundingClientRect(); const sx=c.width/rect.width, sy=c.height/rect.height;
+  const cx=e.touches? e.touches[0].clientX : e.clientX, cy=e.touches? e.touches[0].clientY : e.clientY;
+  return {x:(cx-rect.left)*sx/DPR, y:(cy-rect.top)*sy/DPR};
+}
+function hitHandle(x,y){
+  if(step!==0) return null;
+  for(let i=0;i<dents.length;i++){
+    const d=dents[i]; if(d.locked) continue;
+    const yy=(CY - LH/2)+ d.y*LH;
+    const baseX = d.side===-1 ? (CX - LW/2 - Math.abs(d.y-0.5)*10) : (CX + LW/2 + Math.abs(d.y-0.5)*10);
+    const hx = baseX + (d.side===-1? (-d.off)*0.95 : d.off*0.95);
+    if(Math.hypot(x-hx, y-yy) < 16) return {d,i,hx,yy};
+  }
+  return null;
+}
+function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+
+c.addEventListener('pointerdown', e=>{
+  e.preventDefault(); ensureAC(); if(AC && AC.state==='suspended') AC.resume();
+  c.setPointerCapture(e.pointerId);
+  const p=getPos(e);
+  if(step===0){
+    const h=hitHandle(p.x,p.y);
+    if(h){
+      selDent=h.i; updateStepsUI(); // not needed but highlight
+      grabDent=h.d; grabStartX=p.x; isDragging=false; c.classList.add('grabbing'); sfxGrab();
+      // store initial off
+      grabOffset = h.d.off;
+    } else {
+      // click empty to select nearest
+      let best=null, bestD=1e9;
+      for(let i=0;i<dents.length;i++){ const d=dents[i]; if(d.locked) continue; const yy=(CY - LH/2)+d.y*LH; const baseX=d.side===-1? (CX - LW/2 - Math.abs(d.y-0.5)*10) : (CX + LW/2 + Math.abs(d.y-0.5)*10); const hx=baseX + (d.side===-1? (-d.off)*0.95 : d.off*0.95); const d2=Math.hypot(p.x-hx,p.y-yy); if(d2<bestD){bestD=d2; best=i;}}
+      if(best!==null && bestD< 42){ selDent=best; }
+    }
+  } else if(step===1){
+    // tension slider hit
+    const trackX=CX-132, trackW=264, trackY=CY+LH/2+46, trackH=12;
+    if(p.y>=trackY-10 && p.y<=trackY+trackH+18 && p.x>=trackX-12 && p.x<=trackX+trackW+12){
+      const t= clamp((p.x - trackX)/trackW*100, 0,100);
+      tension=t; c.classList.add('cross'); isDragging=true; grabDent={_t:true};
+    }
+  } else if(step===2){
+    // flame: anywhere on lantern or slider will start press
+    const trackX=CX-132, trackW=264, trackY=CY+LH/2+46, trackH=12;
+    const onTrack = p.y>=trackY-10 && p.y<=trackY+trackH+20 && p.x>=trackX-12 && p.x<=trackX+trackW+12;
+    const onLantern = Math.hypot(p.x-CX, p.y-CY) < 126;
+    if(onTrack){
+      const t= clamp((p.x - trackX)/trackW*100, 0,100);
+      flame=t;
+    } else if(onLantern || true){ // allow hold anywhere during flame step for simplicity: holding increases
+      flamePress=true; // will increase in update
+    }
+    isDragging=true;
+  }
+});
+c.addEventListener('pointermove', e=>{
+  const p=getPos(e);
+  if(step===0 && grabDent && !grabDent._t){
+    const dx=p.x - grabStartX;
+    if(Math.abs(dx)>3) isDragging=true;
+    // drag horizontally: dx positive moves outward for both sides? For left side base at left edge, handle at base + (-off). off negative, -off positive. As dx increases to right, for left side -off should increase? Wait left side handle is at base + (-off). base fixed ~ left edge ideal. off -24 => -off 24 => handle 24 to right of base. Dragging right increases handleX, which increases -off, which makes off more negative (deeper). Actually we want drag toward exterior (outward). For left side exterior is to left (negative x). So dragging left should reduce dent? Let's map: left side dent inward to right (positive). To fix, need to drag left (toward base). So our earlier mapping off negative inward but we used -off. Let's correct logic to allow intuitive drag.
+    // Simplify: direct control of off: off = grabOffset + dx * (side direction)
+    // For left side (side -1) dragging left (dx negative) should increase off toward 0 (less negative). So off = grabOffset - dx*0.9 ??? Let's test: grabOffset -20, dx -10 (left), -(-10)=+10 => off -10 (less deep) moving toward 0 good. dx +10 (right) => off -30 deeper wrong but you wouldn't drag deeper. So use off = grabOffset - dx*0.85 for left.
+    // For right side (side 1) dragging right (dx positive) should increase off toward 0: off = grabOffset + dx*0.85? Wait off negative -20, handle at base+off (since right side base+off). Drag right positive increases handleX = base+off+dx => new off = off+dx. So to move toward 0, need dx positive => off increases (-20+10=-10) good. So off = grabOffset + dx*0.88 for right.
+    let newOff;
+    if(grabDent.side===-1){
+      newOff = grabOffset - dx*1.05; // left side mirrored
+    } else {
+      newOff = grabOffset + dx*1.05;
+    }
+    newOff = clamp(newOff, -36, 6);
+    grabDent.off = newOff;
+    // check snap: if abs(off) < 4 then lock
+    if(Math.abs(grabDent.off) < 5){
+      // snap preview
+      grabDent.snap = 1 - Math.abs(grabDent.off)/5;
+    } else grabDent.snap=0;
+    // also update cursor
+    c.style.cursor='grabbing';
+  } else if(step===1 && isDragging && grabDent && grabDent._t){
+    const trackX=CX-132, trackW=264;
+    const t= clamp((p.x - trackX)/trackW*100, 0,100);
+    tension=t;
+    // small haptic via sfx?
+  } else if(step===2){
+    // if dragging on track, set flame directly
+    const trackX=CX-132, trackW=264, trackY=CY+LH/2+46, trackH=12;
+    const onTrack = p.y>=trackY-20 && p.y<=trackY+trackH+30 && isDragging;
+    if(onTrack && flamePress===false){ // if not pressing hold but dragging slider, set directly if mouse near track? We'll allow slider drag only when pointer down on track area
+      // detect if initial press was on track? we set isDragging true regardless. So if p near track, treat as slider set
+      if(Math.abs(p.y - (trackY+trackH/2)) < 22){
+        const t= clamp((p.x - trackX)/trackW*100, 0,100);
+        flame=t;
+        flamePress=false; // slider overrides hold
+      }
+    }
+    // cursor hint
+    if(step===2) c.style.cursor='pointer';
+  } else {
+    // hover cursor
+    if(step===0){
+      const h=hitHandle(p.x,p.y);
+      c.style.cursor = h? 'grab' : 'default';
+      if(h) selDent=h.i;
+    } else if(step===1){
+      const trackX=CX-132, trackW=264, trackY=CY+LH/2+46, trackH=12;
+      if(p.y>=trackY-6 && p.y<=trackY+trackH+6 && p.x>=trackX && p.x<=trackX+trackW) c.classList.add('cross');
+      else c.classList.remove('cross');
+    }
+  }
+});
+function endGrab(e){
+  if(step===0 && grabDent && !grabDent._t){
+    const d=grabDent;
+    c.classList.remove('grabbing');
+    if(Math.abs(d.off) < 6){
+      d.off=0; d.locked=true; d.snap=1;
+      sfxSnap();
+      for(let k=0;k<7;k++) bursts.push({x: (d.side===-1? CX - LW/2 : CX + LW/2) + (Math.random()-0.5)*10, y:(CY - LH/2)+ d.y*LH + (Math.random()-0.5)*6, vx:(Math.random()-0.5)*3*d.side, vy:(Math.random()-0.5)*2, life:1, r:1.3+Math.random()*1.4, col:'#d4a017'});
+      // check completion of paper step
+      if(dents.every(v=>v.locked)){
+        sfxPaper();
+        for(let i=0;i<14;i++) bursts.push({x:CX + (Math.random()-0.5)*LW*0.6, y:CY + (Math.random()-0.5)*LH*0.5, vx:(Math.random()-0.5)*4, vy:(Math.random()-0.5)*4-0.6, life:1, r:1.6+Math.random()*1.8, col:'#f59e0b'});
+        score+=70; saveSave({...SAVE, bestScore:Math.max(SAVE.bestScore||0, score)});
+        updateHeader();
+        setTimeout(()=>{ step=1; updateStepsUI(); updateHint(); showStepToast(1); stepStartTime=performance.now(); }, 560);
+      } else {
+        updateHeader();
+      }
+    } else if(!isDragging){
+      // click without drag toggles slight? do nothing
+      d.off = clamp(d.off + (d.side===-1? -3:3), -36, 6); // tiny nudge outward?
+      // but we want click to maybe nudge outward
+      if(Math.abs(d.off) < 4){ d.off=0; d.locked=true; sfxSnap(); }
+    }
+    score+=0; // negligible
+  }
+  if(step===1 && grabDent && grabDent._t){
+    isDragging=false; grabDent=null; c.classList.remove('cross');
+  }
+  if(step===2){
+    flamePress=false; isDragging=false;
+  }
+  grabDent=null; isDragging=false;
+}
+c.addEventListener('pointerup', endGrab);
+c.addEventListener('pointerleave', endGrab);
+c.addEventListener('pointercancel', endGrab);
+
+// keyboard
+window.addEventListener('keydown', e=>{
+  const k=e.key.toLowerCase();
+  if(k==='r'){ layoutLevel(level); toast('Lanterne recommencée'); return; }
+  if(k==='m'){ toggleMute(); return; }
+  if(k==='h'){ toggleCollection(); return; }
+  if(k==='?'||k==='help') { showHelp(); return; }
+  if(k==='escape' && $('collection').classList.contains('open')) { closeCollection(); return; }
+  if(k==='escape' && overlay.innerHTML) { hideOverlay(); return; }
+  if(k>='1'&&k<='5'){ layoutLevel(parseInt(k,10)); toast(`Lanterne ${k} — ${LANTERNS[parseInt(k,10)-1].short}`); return; }
+  if(step===0){
+    const d=dents[selDent];
+    if(!d || d.locked) return;
+    if(k==='arrowleft'){ e.preventDefault(); d.off = clamp(d.off + (d.side===-1? 3 : -3), -36,6); if(Math.abs(d.off)<5){ d.off=0; d.locked=true; sfxSnap(); if(dents.every(v=>v.locked)){ step=1; updateStepsUI(); updateHint(); }} }
+    if(k==='arrowright'){ e.preventDefault(); d.off = clamp(d.off + (d.side===-1? -3 : 3), -36,6); }
+    if(k==='tab'){ e.preventDefault(); selDent=(selDent+1)%dents.length; while(dents[selDent].locked) selDent=(selDent+1)%dents.length; }
+  }
+  if(step===1){
+    if(k==='arrowleft'){ tension=clamp(tension-3,0,100); }
+    if(k==='arrowright'){ tension=clamp(tension+3,0,100); }
+  }
+  if(step===2){
+    if(k===' '){ e.preventDefault(); flamePress=true; }
+  }
+});
+window.addEventListener('keyup', e=>{
+  if(e.key===' ' && step===2){ flamePress=false; }
+});
+c.addEventListener('keydown', e=>{
+  if(e.key==='Tab'){ e.preventDefault(); if(step===0){ selDent=(selDent+1)%dents.length; let tries=0; while(dents[selDent].locked && tries< dents.length){ selDent=(selDent+1)%dents.length; tries++; } } }
+});
+
+// buttons
+$('btnCollection').addEventListener('click', toggleCollection);
+$('btnHelp').addEventListener('click', showHelp);
+$('btnCloseColl').addEventListener('click', closeCollection);
+$('collection').addEventListener('click', e=>{ if(e.target===$('collection')) closeCollection(); });
+$('btnMute').addEventListener('click', toggleMute);
+function toggleMute(){ muted=!muted; $('btnMute').textContent=muted?'🔇':'🔊'; try{ localStorage.setItem('lantern-mute', muted?'1':'0'); }catch{} if(!muted) ensureAC(); toast(muted?'Son coupé':'Son activé'); }
+$('btnReset').addEventListener('click', ()=> layoutLevel(level));
+$('btnExport').addEventListener('click', async ()=>{ const s=JSON.stringify(SAVE,null,2); try{ await navigator.clipboard.writeText(s); toast('Sauvegarde copiée'); }catch{ prompt('Sauvegarde:', s); } });
+$('btnClear').addEventListener('click', ()=>{ if(!confirm('Effacer progression ?')) return; SAVE=defaultSave(); score=0; level=1; saveSave(SAVE); updateHeader(); closeCollection(); layoutLevel(1); toast('Progression effacée'); });
+
+// --- Resize --------------------------------------------------------------
+function resize(){ DPR=Math.min(2, window.devicePixelRatio||1); c.width=900*DPR; c.height=600*DPR; c.style.width='100%'; c.style.height='100%'; }
+window.addEventListener('resize', resize); resize();
+
+// --- Update --------------------------------------------------------------
+function update(dt){
+  if(paused) return;
+  if(step===0){
+    // gentle snap attraction when close to 0? not needed
+  } else if(step===1){
+    const L=LANTERNS[level-1];
+    const inZone = tension>=L.tension[0] && tension<=L.tension[1];
+    if(inZone && !tensionDone){
+      tensionHold+=dt;
+      if(tensionHold>0.72){
+        tensionDone=true;
+        sfxSilk();
+        for(let i=0;i<12;i++) bursts.push({x:CX + (Math.random()-0.5)*82, y:CY + (Math.random()-0.5)*60, vx:(Math.random()-0.5)*3, vy:(Math.random()-0.5)*3-0.5, life:1, r:1.4+Math.random()*1.6, col:'#fde68a'});
+        score+=90;
+        SAVE.bestScore=Math.max(SAVE.bestScore||0, score); saveSave(SAVE); updateHeader();
+        setTimeout(()=>{ step=2; updateStepsUI(); updateHint(); showStepToast(2); stepStartTime=performance.now(); flameHold=0; }, 520);
+      }
+    } else if(!inZone){
+      tensionHold=Math.max(0, tensionHold - dt*1.2);
+    }
+  } else if(step===2){
+    const L=LANTERNS[level-1];
+    // flame dynamics: if pressing, increase, else decrease
+    const targetSpeedUp= 58, downSpeed= 34;
+    if(flamePress){
+      flame = clamp(flame + targetSpeedUp*dt + Math.sin(Date.now()*0.02)*0.4, 0,100);
+    } else {
+      flame = clamp(flame - downSpeed*dt, 0,100);
+    }
+    // add flicker noise
+    flame += (Math.random()-0.5)*0.22;
+    flame=clamp(flame,0,100);
+    const inZone = flame>=L.flame[0] && flame<=L.flame[1];
+    const over = flame>74;
+    if(over){
+      // shake bursts, penalty
+      if(Math.random()<0.18){ bursts.push({x:CX + (Math.random()-0.5)*34, y:CY+6 + (Math.random()-0.5)*18, vx:(Math.random()-0.5)*5, vy:(Math.random()-0.5)*3 -1, life:1, r:1.2+Math.random()*1.2, col:'#ef4444'}); }
+      flameHold = Math.max(0, flameHold - dt*1.8);
+      if(Math.random()<0.04) sfxBurn();
+    } else if(inZone && !flameDone){
+      flameHold+=dt;
+      if(Math.random()<0.07) sfxFlameOk();
+      if(flameHold>1.12){
+        flameDone=true;
+        sfxWin();
+        for(let i=0;i<20;i++) bursts.push({x:CX + (Math.random()-0.5)*86, y:CY+6 + (Math.random()-0.5)*46, vx:(Math.random()-0.5)*4.5, vy:(Math.random()-0.5)*4 -0.8, life:1, r:1.8+Math.random()*2.2, col: Math.random()<0.5?'#f59e0b':'#fef3c7'});
+        // lantern complete!
+        const timeBonus = Math.max(0, 120 - Math.floor((performance.now()-lanternStart)/1000)*6);
+        score+= 250 + timeBonus;
+        SAVE.lanterns[level-1]=1;
+        SAVE.bestLanterns=Math.max(SAVE.bestLanterns||0, SAVE.lanterns.filter(v=>v===1).length);
+        SAVE.bestScore=Math.max(SAVE.bestScore||0, score);
+        saveSave(SAVE);
+        if(caps.classement && atlas && typeof atlas.soumettreScore==='function'){
+          const lanterneCount=SAVE.lanterns.filter(v=>v===1).length;
+          // score sent as lanternes+points: keep desc meaningful; send total points (still labeled lanternes, follows existing pattern)
+          atlas.soumettreScore(score, `lanterne ${level} — ${LANTERNS[level-1].name}`).then(()=> toast('Score au classement ✨')).catch(()=>{});
+        }
+        updateHeader();
+        setTimeout(()=>{
+          if(SAVE.lanterns.filter(v=>v===1).length===5){
+            showFinal();
+          } else {
+            showLanternWin();
+          }
+        }, 360);
+      }
+    } else {
+      flameHold = Math.max(0, flameHold - dt*0.9);
+    }
+  }
+  // bursts
+  for(let i=bursts.length-1;i>=0;i--){ const b=bursts[i]; b.x+=b.vx; b.y+=b.vy; b.vy+=0.16; b.life-=dt*2.2; if(b.life<=0) bursts.splice(i,1); }
+}
+function loop(ts){
+  if(!lastT) lastT=ts;
+  const dt=Math.min(0.033, (ts-lastT)/1000); lastT=ts;
+  update(dt); draw(); requestAnimationFrame(loop);
+}
+(function init(){
+  updateHeader();
+  layoutLevel(level);
+  try{ const u=new URL(location.href); const q=u.searchParams.get('lanterne'); if(q){ const n=parseInt(q,10); if(n>=1&&n<=5){ level=n; layoutLevel(n); } } if(u.searchParams.get('collection')==='1') setTimeout(openCollection,320); }catch{}
+  c.tabIndex=0;
+  if(!SAVE.seenIntro) setTimeout(showIntro, 380); else toast(`Atelier — ${SAVE.lanterns.filter(v=>v===1).length}/5 lanternes · papier à redresser`);
+  requestAnimationFrame(loop);
+  setInterval(()=>{ if(score!== (SAVE.bestScore||0)){ SAVE.bestScore=Math.max(SAVE.bestScore, score); saveSave(SAVE); } }, 2400);
+  document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden'){ SAVE.bestScore=Math.max(SAVE.bestScore||0,score); saveSave(SAVE); } });
+  setTimeout(()=>{ if(readAtlas()){ try{ const d=atlas.charger(); if(d && Array.isArray(d.lanterns) && d.bestScore> SAVE.bestScore){ SAVE={...SAVE,...d}; score=SAVE.bestScore||score; updateHeader(); toast('Progression du compte chargée 🏮'); } }catch{} } }, 900);
+})();
+try{ if(caps.progression) saveInfo.textContent='progression · compte Atlas'; }catch{}
+window.__lantern={get SAVE(){return SAVE}, LANTERNS, level:()=>level};
+})();
+</script>
+</body>
+</html>

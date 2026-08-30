@@ -1,0 +1,10 @@
+{
+  "titre": "Le Réparateur de Lanternes",
+  "description": "Des lanternes cabossées reviennent du festival. Redresse le papier, retends la soie et rallume la flamme sans la brûler.",
+  "emoji": "🏮",
+  "couleur": "#92400e",
+  "capacites": {
+    "progression": true,
+    "classement": { "sens": "desc", "unite": "lanternes", "titre": "Lanternes réparées" }
+  }
+}
